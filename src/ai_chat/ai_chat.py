@@ -5,21 +5,17 @@ from typing import TypedDict, Literal
 from dotenv import load_dotenv
 from openai import OpenAI, OpenAIError
 
+from utils.load_env_var import load_env_var
+
 load_dotenv()
 
 class Message(TypedDict):
     role: Literal["developer","user", "assistant"]
     content: str
 
-REQUIRED_VARS = ["OPENAI_API_KEY", "OPENAI_API_URL", "MODEL"]
-
-missing = [var for var in REQUIRED_VARS if not os.getenv(var)]
-if missing:
-    raise EnvironmentError(f"Missing or empty environment variables: {', '.join(missing)}")
-
-API_KEY = os.getenv("OPENAI_API_KEY")
-BASE_URL = os.getenv("OPENAI_API_URL")
-MODEL = os.getenv("MODEL")
+API_KEY = load_env_var("OPENAI_API_KEY")
+BASE_URL = load_env_var("OPENAI_API_URL")
+MODEL = load_env_var("MODEL")
 
 prompt_path = Path(__file__).parent / "prompt.txt"
 
