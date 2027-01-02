@@ -20,6 +20,7 @@ dependencies = [
 ]
 
 [project.scripts]
+ai-chat = "ai_chat.ai_chat:main"
 rag-qna = "rag_qna.rag_chat:main"
 
 [build-system]
