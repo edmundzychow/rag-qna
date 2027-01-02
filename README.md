@@ -14,6 +14,8 @@ Then fill in the API keys in `.env`:
 
 - `OPENAI_API_KEY`: chat model, used by all agents
 - `GEMINI_API_KEY`: embeddings, only used by the RAG chat
+- `LANGSMITH_TRACING`: set this to "true" if you would like to use langsmith. Requires an API key (https://www.langchain.com/)
+  - The `LANGSMITH_ENDPOINT` will need to be set according to which region your Langsmith account is associated with (https://docs.langchain.com/langsmith/cloud-regions#region-urls)
 
 ## Agents
 
