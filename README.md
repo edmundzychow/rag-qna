@@ -1,6 +1,6 @@
 # rag-qna
 
-A command-line chat bot that answers questions about LangChain from its documentation (RAG).
+A collection of simple chatbots and agents to learn about RAG and orchestration
 
 ## Setup
 
@@ -10,15 +10,35 @@ Requires [uv](https://docs.astral.sh/uv/).
 cp example.env .env
 ```
 
-Then set `OPENAI_API_KEY` (chat) and `GEMINI_API_KEY` (embeddings) in `.env`.
+Then fill in the API keys in `.env`:
 
-## Run
+- `OPENAI_API_KEY`: chat model, used by all agents
+- `GEMINI_API_KEY`: embeddings, only used by the RAG chat
+
+## Agents
+
+Press Ctrl+D to quit any of them.
+
+### AI chat
+
+A basic command-line chat bot.
+
+```sh
+uv run ai-chat
+```
+
+To change its behaviour, edit `src/ai_chat/prompt.txt`.
+
+### RAG AI chat
+
+A chat bot that answers questions about LangChain from its documentation, based on the
+[Deep Agents RAG tutorial](https://docs.langchain.com/oss/python/deepagents/rag).
 
 ```sh
 uv run rag-qna
 ```
 
-The first start embeds the documentation, which takes several minutes on the Gemini free tier. Embeddings are
-cached in `.cache/`, so later starts are fast. Delete that folder to pick up changed documentation.
+The first start embeds the documentation, which takes about 9 minutes because of the Gemini free tier's rate limit.
+Embeddings are cached in `.cache/`, so later starts are fast. Delete that folder to pick up changed documentation.
 
-Press Ctrl+D to quit. To change the bot's behaviour, edit `src/rag_qna/prompts/prompt.txt`.
+To change its behaviour, edit the prompts in `src/rag_qna/prompts/`.
